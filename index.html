@@ -66,7 +66,7 @@
                         <div class="stat-label">Years Experience</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">11+</div>
+                        <div class="stat-number">12+</div>
                         <div class="stat-label">Projects Completed</div>
                     </div>
                 </div>
@@ -79,6 +79,24 @@
         <div class="container">
             <h2 class="section-title fade-in">Recent Projects</h2>
             <div class="projects-grid">
+
+                <div class="project-card fade-in" onclick="openModal('caretaken-modal')">
+                    <div class="project-image">
+                        <img src="assetsApps/CareTaken/Banner.png" alt="CareTaken Banner" class="project-banner">
+                        <div class="project-overlay">
+                            <span class="view-details">View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">CareTaken</h3>
+                        <p class="project-description">A calm medicine reminder with a little guardian that grows with you. One tap to log a dose, optional family check-ins and a clear report for the doctor, with no account, no ads and no tracking.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag"><span>SwiftUI</span></span>
+                            <span class="tech-tag"><span>WidgetKit</span></span>
+                            <span class="tech-tag"><span>StoreKit 2</span></span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="project-card fade-in" onclick="openModal('copydoc-modal')">
                     <div class="project-image">
@@ -1048,6 +1066,73 @@
                 <button class="media-nav next" onclick="navigateMedia('molecular-videos', 1)">›</button>
             </div>
             <div class="media-indicators" id="molecular-videos-indicators"></div>
+        </div>
+    </div>
+</div>
+
+   <div id="caretaken-modal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('caretaken-modal')">&times;</button>
+        <h2>CareTaken</h2>
+
+        <!-- Project Banner -->
+        <div class="modal-banner">
+            <img loading="lazy" src="assetsApps/CareTaken/Banner.png" alt="CareTaken Banner" class="modal-banner-img">
+        </div>
+
+        <p>CareTaken is a calm, friendly medicine reminder. A little guardian reminds you, you tap once to log a dose, and it quietly grows stronger the more days you keep going. There is no blame and no red warnings: a missed dose is never a failure. Your medicines, doses and history stay on your phone, with no account, no ads, no tracking and no analytics.</p>
+
+        <h3>Key Features:</h3>
+        <ul>
+            <li>Add a medicine in under a minute; Today shows what is next with one big Take now button, plus Undo, Skip and Taken earlier</li>
+            <li>Gentle notifications, optional Strong alarms, a Lock Screen countdown with a Taken button, a Home Screen widget, and Siri or Action Button logging</li>
+            <li>A guardian that grows with your streak, with new looks to unlock and a Simple display mode that hides streaks and levels</li>
+            <li>Optional Family: invite with a short code, see each other's guardians, send preset cheers, and share a "Took it?" link that shows only yes or not yet, never a medicine</li>
+            <li>One-tap doctor report as a PDF for the last 30 days, 90 days or a year, plus low-stock alerts and a refill message</li>
+            <li>Large, readable text, no medicine names on the lock screen. English and Bahasa Indonesia</li>
+        </ul>
+
+        <h3>Technology Stack:</h3>
+        <div class="tech-tags">
+            <span class="tech-tag"><span>SwiftUI</span></span>
+            <span class="tech-tag"><span>SwiftData</span></span>
+            <span class="tech-tag"><span>WidgetKit</span></span>
+            <span class="tech-tag"><span>ActivityKit</span></span>
+            <span class="tech-tag"><span>App Intents</span></span>
+            <span class="tech-tag"><span>StoreKit 2</span></span>
+            <span class="tech-tag"><span>Cloudflare Workers</span></span>
+        </div>
+
+        <h3>Support &amp; Legal:</h3>
+        <div class="app-links">
+            <a href="caretaken/support.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Support</a>
+            <a href="caretaken/privacy.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Privacy Policy</a>
+        </div>
+
+        <h3 data-type="photos">App Store Screenshots</h3>
+        <div class="media-gallery">
+            <div class="media-container" id="caretaken-photos" data-count="5">
+                <button class="media-nav prev" onclick="navigateMedia('caretaken-photos', -1)">‹</button>
+                <div class="media-slider">
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/01-today.jpg" alt="CareTaken Today screen with the next dose and the Take now button">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/02-guardian-looks.jpg" alt="CareTaken Change look screen to customise the guardian">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/03-family.jpg" alt="CareTaken Family screen with each member's guardian and progress">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/04-report.jpg" alt="CareTaken Doctor report with 30, 90 days or a year of doses">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/05-for-the-doctor.jpg" alt="CareTaken Report ready to show or share with the doctor">
+                    </div>
+                </div>
+                <button class="media-nav next" onclick="navigateMedia('caretaken-photos', 1)">›</button>
+            </div>
+            <div class="media-indicators" id="caretaken-photos-indicators"></div>
         </div>
     </div>
 </div>
