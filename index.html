@@ -66,7 +66,7 @@
                         <div class="stat-label">Years Experience</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">12+</div>
+                        <div class="stat-number">13+</div>
                         <div class="stat-label">Projects Completed</div>
                     </div>
                 </div>
@@ -79,6 +79,23 @@
         <div class="container">
             <h2 class="section-title fade-in">Recent Projects</h2>
             <div class="projects-grid">
+
+                <div class="project-card fade-in" onclick="openModal('tumbuhceria-modal')">
+                    <div class="project-image">
+                        <img src="assetsApps/TumbuhCeria/Banner.png" alt="Tumbuh Ceria Banner" class="project-banner">
+                        <div class="project-overlay">
+                            <span class="view-details">View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Tumbuh Ceria</h3>
+                        <p class="project-description">A play-and-learn app for children aged 3 to 7 in Bahasa Indonesia. Nine activities from letters and counting to animals, feelings and daily habits, with a little tree to grow with stars. Offline, with no ads, no accounts and no data collected.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag"><span>Flutter</span></span>
+                            <span class="tech-tag"><span>Dart</span></span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="project-card fade-in" onclick="openModal('caretaken-modal')">
                     <div class="project-image">
@@ -1066,6 +1083,79 @@
                 <button class="media-nav next" onclick="navigateMedia('molecular-videos', 1)">›</button>
             </div>
             <div class="media-indicators" id="molecular-videos-indicators"></div>
+        </div>
+    </div>
+</div>
+
+   <div id="tumbuhceria-modal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('tumbuhceria-modal')">&times;</button>
+        <h2>Tumbuh Ceria</h2>
+
+        <!-- Project Banner -->
+        <div class="modal-banner">
+            <img loading="lazy" src="assetsApps/TumbuhCeria/Banner.png" alt="Tumbuh Ceria Banner" class="modal-banner-img">
+        </div>
+
+        <p>Tumbuh Ceria keeps young children company while they learn through play, in Bahasa Indonesia and fully offline. Nine activities each train one part of a child's growth, and every star earned helps a little tree grow with Tumi, the friendly sprout. There are no ads, no accounts, no purchases and no data collected.</p>
+
+        <h3>Key Features:</h3>
+        <ul>
+            <li>Nine activities: Letters, Counting, Colours &amp; Shapes, Animals of the archipelago, Feelings, Memory Cards, Good Habits, Jobs &amp; Body, and Nature &amp; Weather</li>
+            <li>Two age stages (3-4 and 5-7 years), with fewer choices and easier questions for the younger stage</li>
+            <li>Collect stars to grow a tree and fill an album of 39 stickers, with a small daily mission</li>
+            <li>A parents area locked by a maths question: play-time limit per session with a rest screen, age stage, sound settings, a 7-day progress summary and screen-free activity ideas</li>
+            <li>Works fully offline, asks for no sensitive permissions and has no ad or analytics SDKs</li>
+            <li>Cute illustrated art, large touch targets and a friendly reading font for beginners</li>
+        </ul>
+
+        <h3>Technology Stack:</h3>
+        <div class="tech-tags">
+            <span class="tech-tag"><span>Flutter</span></span>
+            <span class="tech-tag"><span>Dart</span></span>
+            <span class="tech-tag"><span>audioplayers</span></span>
+            <span class="tech-tag"><span>shared_preferences</span></span>
+        </div>
+
+        <h3 data-type="photos">Screenshots</h3>
+        <div class="media-gallery">
+            <div class="media-container" id="tumbuhceria-photos" data-count="10">
+                <button class="media-nav prev" onclick="navigateMedia('tumbuhceria-photos', -1)">‹</button>
+                <div class="media-slider">
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/01_beranda.jpg" alt="Tumbuh Ceria home screen with the nine activities">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/02_huruf.jpg" alt="Tumbuh Ceria Letters activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/03_berhitung.jpg" alt="Tumbuh Ceria Counting activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/04_warna.jpg" alt="Tumbuh Ceria Colours and shapes activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/05_hewan.jpg" alt="Tumbuh Ceria Animals activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/06_perasaan.jpg" alt="Tumbuh Ceria Feelings activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/07_memori.jpg" alt="Tumbuh Ceria Memory cards activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/08_kebiasaan.jpg" alt="Tumbuh Ceria Good habits activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/09_profesi.jpg" alt="Tumbuh Ceria Jobs and body activity">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/10_alam.jpg" alt="Tumbuh Ceria Nature and weather activity">
+                    </div>
+                </div>
+                <button class="media-nav next" onclick="navigateMedia('tumbuhceria-photos', 1)">›</button>
+            </div>
+            <div class="media-indicators" id="tumbuhceria-photos-indicators"></div>
         </div>
     </div>
 </div>
