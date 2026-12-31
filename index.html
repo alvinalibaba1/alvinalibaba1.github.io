@@ -82,14 +82,14 @@
 
                 <div class="project-card fade-in" onclick="openModal('tumbuhceria-modal')">
                     <div class="project-image">
-                        <img src="assetsApps/TumbuhCeria/Banner.png" alt="Tumbuh Ceria Banner" class="project-banner">
+                        <img src="assetsApps/TumbuhCeria/Banner.jpg" alt="Tumbuh Ceria Banner" class="project-banner">
                         <div class="project-overlay">
                             <span class="view-details">View Details</span>
                         </div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Tumbuh Ceria</h3>
-                        <p class="project-description">A play-and-learn app for children aged 3 to 7 in Bahasa Indonesia. Nine activities from letters and counting to animals, feelings and daily habits, with a little tree to grow with stars. Offline, with no ads, no accounts and no data collected.</p>
+                        <p class="project-description">A play-and-learn app for children aged 3 to 7 in Bahasa Indonesia. 29 activities and 33 picture stories, from letters and counting to feelings, colouring and Indonesian culture, with a garden that grows with every star. Offline, with no ads, no accounts and no data collected.</p>
                         <div class="tech-tags">
                             <span class="tech-tag"><span>Flutter</span></span>
                             <span class="tech-tag"><span>Dart</span></span>
@@ -99,7 +99,7 @@
 
                 <div class="project-card fade-in" onclick="openModal('caretaken-modal')">
                     <div class="project-image">
-                        <img src="assetsApps/CareTaken/Banner.png" alt="CareTaken Banner" class="project-banner">
+                        <img src="assetsApps/CareTaken/Banner.jpg" alt="CareTaken Banner" class="project-banner">
                         <div class="project-overlay">
                             <span class="view-details">View Details</span>
                         </div>
@@ -560,8 +560,9 @@
             <h3>Key Features:</h3>
             <ul>
                 <li>AI-assisted receipt parsing with printed-total reconciliation and editable results</li>
-                <li>Equal or per-item splitting with quantities, tax, service charges, and discounts</li>
-                <li>Paid-status tracking, local reminders, bill history, search, and collection statistics</li>
+                <li>Equal or per-item splitting with shared dishes, uneven shares, tax, service charges, and discounts</li>
+                <li>Paid-status and part-payment tracking, local reminders, bill history, search, and collection statistics</li>
+                <li>New in 1.4: trips settled with the fewest transfers, more than 150 currencies, a payment QR on shared bills, saved friends and groups, and backup and CSV export</li>
                 <li>Shareable text, image, and branded PDF summaries with payment details</li>
                 <li>English and Indonesian localization, dark mode, and accessibility-aware UI</li>
             </ul>
@@ -589,9 +590,18 @@
 
             <h3 data-type="photos">App Preview</h3>
             <div class="media-gallery">
-                <div class="media-container" id="splitin-photos" data-count="8">
+                <div class="media-container" id="splitin-photos" data-count="11">
                     <button class="media-nav prev" onclick="navigateMedia('splitin-photos', -1)">‹</button>
                     <div class="media-slider">
+                        <div class="media-item" data-type="photo" onclick="openMediaModal(this)">
+                            <img loading="lazy" src="assetsApps/Splitin/Screenshots/09-Trip.jpg" alt="Splitin trip settled with the fewest transfers">
+                        </div>
+                        <div class="media-item" data-type="photo" onclick="openMediaModal(this)">
+                            <img loading="lazy" src="assetsApps/Splitin/Screenshots/10-Payment-QR.jpg" alt="Splitin shared bill with a payment QR code">
+                        </div>
+                        <div class="media-item" data-type="photo" onclick="openMediaModal(this)">
+                            <img loading="lazy" src="assetsApps/Splitin/Screenshots/11-Currency.jpg" alt="Splitin bill in another currency">
+                        </div>
                         <div class="media-item" data-type="photo" onclick="openMediaModal(this)">
                             <img loading="lazy" src="assetsApps/Splitin/Screenshots/01-Home.png" alt="Splitin Home dashboard">
                         </div>
@@ -657,6 +667,7 @@
                 <li>Multiple boards with search, tags, reordering, undo delete, automatic backups and shareable board files</li>
                 <li>Pro: mic mixing, per-tile output routing, sound chains, stop groups, pitch and speed</li>
                 <li>24 built-in royalty-free sounds, a guided tour and an Easy Mode with bigger tiles</li>
+                <li>New in 1.1: MIDI pads and keyboards, Shortcuts actions, pictures on tiles, sounds up to 3 hours, a Pro show list with crossfades, and Indonesian</li>
             </ul>
 
             <h3>Technology Stack:</h3>
@@ -1094,19 +1105,20 @@
 
         <!-- Project Banner -->
         <div class="modal-banner">
-            <img loading="lazy" src="assetsApps/TumbuhCeria/Banner.png" alt="Tumbuh Ceria Banner" class="modal-banner-img">
+            <img loading="lazy" src="assetsApps/TumbuhCeria/Banner.jpg" alt="Tumbuh Ceria Banner" class="modal-banner-img">
         </div>
 
-        <p>Tumbuh Ceria keeps young children company while they learn through play, in Bahasa Indonesia and fully offline. Nine activities each train one part of a child's growth, and every star earned helps a little tree grow with Tumi, the friendly sprout. There are no ads, no accounts, no purchases and no data collected.</p>
+        <p>Tumbuh Ceria keeps young children company while they learn through play, in Bahasa Indonesia and fully offline. Picture hints and hand gestures show what to do, so children who can't read yet can follow along, and every star earned grows a garden they decorate with Tumi, the friendly sprout. There are no ads, no accounts and no data collected.</p>
 
         <h3>Key Features:</h3>
         <ul>
-            <li>Nine activities: Letters, Counting, Colours &amp; Shapes, Animals of the archipelago, Feelings, Memory Cards, Good Habits, Jobs &amp; Body, and Nature &amp; Weather</li>
-            <li>Two age stages (3-4 and 5-7 years), with fewer choices and easier questions for the younger stage</li>
-            <li>Collect stars to grow a tree and fill an album of 39 stickers, with a small daily mission</li>
-            <li>A parents area locked by a maths question: play-time limit per session with a rest screen, age stage, sound settings, a 7-day progress summary and screen-free activity ideas</li>
-            <li>Works fully offline, asks for no sensitive permissions and has no ad or analytics SDKs</li>
-            <li>Cute illustrated art, large touch targets and a friendly reading font for beginners</li>
+            <li>29 activities across language, numbers, thinking, art, science and social skills, from reading and telling time to mazes, tangrams, music and first coding steps</li>
+            <li>33 picture stories with questions and things to talk about together</li>
+            <li>Difficulty that rises when a child is doing well and eases when they struggle, with two age stages (3-4 and 5-7 years)</li>
+            <li>Stars that grow a garden to decorate and open 60 album stickers, with nothing lost on days off</li>
+            <li>A parents area locked by a maths question: play-time limit, weekly summary, printable colouring and tracing sheets, and profiles for siblings without names</li>
+            <li>Works offline, with no ad or analytics SDKs</li>
+            <li>Shown here: version 1.1, in preparation, which also adds an optional subscription with 40 more stories</li>
         </ul>
 
         <h3>Technology Stack:</h3>
@@ -1115,6 +1127,7 @@
             <span class="tech-tag"><span>Dart</span></span>
             <span class="tech-tag"><span>audioplayers</span></span>
             <span class="tech-tag"><span>shared_preferences</span></span>
+            <span class="tech-tag"><span>in_app_purchase</span></span>
         </div>
 
         <h3>Support &amp; Legal:</h3>
@@ -1129,34 +1142,34 @@
                 <button class="media-nav prev" onclick="navigateMedia('tumbuhceria-photos', -1)">‹</button>
                 <div class="media-slider">
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/01_beranda.jpg" alt="Tumbuh Ceria home screen with the nine activities">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/01_beranda.jpg" alt="Tumbuh Ceria home path with today's activities">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/02_huruf.jpg" alt="Tumbuh Ceria Letters activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/02_taman.jpg" alt="Tumbuh Ceria garden decorated with earned stars">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/03_berhitung.jpg" alt="Tumbuh Ceria Counting activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/03_huruf.jpg" alt="Tumbuh Ceria spelling activity">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/04_warna.jpg" alt="Tumbuh Ceria Colours and shapes activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/04_cerita.jpg" alt="Tumbuh Ceria picture story">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/05_hewan.jpg" alt="Tumbuh Ceria Animals activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/05_hitung.jpg" alt="Tumbuh Ceria counting apples on a tree">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/06_perasaan.jpg" alt="Tumbuh Ceria Feelings activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/06_ruang.jpg" alt="Tumbuh Ceria play shelf with seven rooms">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/07_memori.jpg" alt="Tumbuh Ceria Memory cards activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/07_mewarnai.jpg" alt="Tumbuh Ceria colouring page">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/08_kebiasaan.jpg" alt="Tumbuh Ceria Good habits activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/08_gelembung.jpg" alt="Tumbuh Ceria letter bubble popping game">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/09_profesi.jpg" alt="Tumbuh Ceria Jobs and body activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/09_nusantara.jpg" alt="Tumbuh Ceria Indonesian animals activity">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/10_alam.jpg" alt="Tumbuh Ceria Nature and weather activity">
+                        <img loading="lazy" src="assetsApps/TumbuhCeria/Screenshots/10_orangtua.jpg" alt="Tumbuh Ceria weekly summary for parents">
                     </div>
                 </div>
                 <button class="media-nav next" onclick="navigateMedia('tumbuhceria-photos', 1)">›</button>
@@ -1173,7 +1186,7 @@
 
         <!-- Project Banner -->
         <div class="modal-banner">
-            <img loading="lazy" src="assetsApps/CareTaken/Banner.png" alt="CareTaken Banner" class="modal-banner-img">
+            <img loading="lazy" src="assetsApps/CareTaken/Banner.jpg" alt="CareTaken Banner" class="modal-banner-img">
         </div>
 
         <p>CareTaken is a calm, friendly medicine reminder. A little guardian reminds you, you tap once to log a dose, and it quietly grows stronger the more days you keep going. There is no blame and no red warnings: a missed dose is never a failure. Your medicines, doses and history stay on your phone, with no account, no ads, no tracking and no analytics.</p>
@@ -1182,9 +1195,9 @@
         <ul>
             <li>Add a medicine in under a minute; Today shows what is next with one big Take now button, plus Undo, Skip and Taken earlier</li>
             <li>Gentle notifications, optional Strong alarms, a Lock Screen countdown with a Taken button, a Home Screen widget, and Siri or Action Button logging</li>
-            <li>A guardian that grows with your streak, with new looks to unlock and a Simple display mode that hides streaks and levels</li>
+            <li>A hooded guardian that waves, dances and reacts to touch, with new looks to unlock as your streak grows and a Simple display mode that hides streaks and levels</li>
             <li>Optional Family: invite with a short code, see each other's guardians, send preset cheers, and share a "Took it?" link that shows only yes or not yet, never a medicine</li>
-            <li>One-tap doctor report as a PDF for the last 30 days, 90 days or a year, plus low-stock alerts and a refill message</li>
+            <li>A calm monthly report and a doctor summary to share as a PDF, up to a year with CareTaken Plus, plus low-stock alerts and a refill message</li>
             <li>Large, readable text, no medicine names on the lock screen. English and Bahasa Indonesia</li>
         </ul>
 
@@ -1207,23 +1220,26 @@
 
         <h3 data-type="photos">App Store Screenshots</h3>
         <div class="media-gallery">
-            <div class="media-container" id="caretaken-photos" data-count="5">
+            <div class="media-container" id="caretaken-photos" data-count="6">
                 <button class="media-nav prev" onclick="navigateMedia('caretaken-photos', -1)">‹</button>
                 <div class="media-slider">
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/01-today.jpg" alt="CareTaken Today screen with the next dose and the Take now button">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/01-today.jpg" alt="CareTaken Today screen with the next dose and one big Take now button">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/02-guardian-looks.jpg" alt="CareTaken Change look screen to customise the guardian">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/02-ring.jpg" alt="CareTaken full-screen alarm with the guardian and a Taken button">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/03-family.jpg" alt="CareTaken Family screen with each member's guardian and progress">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/03-looks.jpg" alt="CareTaken Change look screen with the guardian's eyes, mouth, skin and shape">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/04-report.jpg" alt="CareTaken Doctor report with 30, 90 days or a year of doses">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/04-family.jpg" alt="CareTaken Family screen with each member's guardian and preset cheers">
                     </div>
                     <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
-                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/05-for-the-doctor.jpg" alt="CareTaken Report ready to show or share with the doctor">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/05-report.jpg" alt="CareTaken monthly report calendar">
+                    </div>
+                    <div class="media-item portrait" data-type="photo" onclick="openMediaModal(this)">
+                        <img loading="lazy" src="assetsApps/CareTaken/Screenshots/06-doctor.jpg" alt="CareTaken summary ready to share with a doctor">
                     </div>
                 </div>
                 <button class="media-nav next" onclick="navigateMedia('caretaken-photos', 1)">›</button>
@@ -1469,6 +1485,7 @@
             <li>Copy Text with on-device OCR, or turn a PDF into an editable Word file</li>
             <li>Merge, reorder, delete or extract pages, and shrink a PDF to fit an upload limit</li>
             <li>Password-protect a PDF, search the words inside files, and organise everything in folders</li>
+            <li>New in 1.1: job application packs, Upload Ready files under a size limit, Fill Form, To Excel, Hide Details, a Face ID Locked Folder, widgets and Siri shortcuts, and iPad support</li>
             <li>Unlimited free scanning with no watermark and no ads; Pro tools with three free tries</li>
             <li>English and Bahasa Indonesia, Face ID app lock, no account, no tracking, no uploads</li>
         </ul>
