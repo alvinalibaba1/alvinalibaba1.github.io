@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mcLtUxG0hHnjwGxqirJROgZAc33FgGwFBH44H8TbI2Y='; style-src 'sha256-9ntu2i7DjZqQH9bjlgk+/FSU7qU52ufPpmquHIW35xI='; connect-src https://splitin-link.alvinreyvaldo1.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="server" content="https://splitin-link.alvinreyvaldo1.workers.dev">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Pilih pesananmu · Pick what you had">
+<meta property="og:image" content="https://alvinalibaba1.github.io/assetsApps/Splitin/AppIcon.png">
+<meta property="og:site_name" content="Splitin">
+<title>Pick what you had</title>
+<style>
+:root{--bg:#F4F6FA;--card:#fff;--line:#DCE3EE;--fill:#22416F;--brand:#14305A;--chip:#E6EDF7;--text:#0B1220;--soft:#485366;--ok:#15803D;--warn:#B45309;--warnbg:#FEF3C7}
+@media(prefers-color-scheme:dark){:root{--bg:#0A0E16;--card:#171D2A;--line:#253044;--fill:#3A6BD1;--brand:#fff;--chip:#1A2A44;--text:#E8EDF5;--soft:#A3AFC4;--ok:#34D399;--warn:#FBBF24;--warnbg:#3A2E12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+main.bar{padding-bottom:190px}
+h1{font-size:26px;line-height:1.2;margin:4px 0 6px;overflow-wrap:anywhere}
+h2{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--brand)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6E9CE6;outline-offset:2px}
+.link{color:var(--brand);text-decoration:underline;min-height:44px;padding:0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.row .small{display:block}
+.row[disabled]{cursor:default;opacity:.6}
+.row[aria-checked=true]{background:var(--chip)}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);color:#fff;text-align:center;line-height:24px;font-weight:700}
+[aria-checked=true] .tick{background:var(--fill);border-color:var(--fill)}
+.face{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);color:#fff;text-align:center;line-height:36px;font-weight:700}
+.money{white-space:nowrap;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.name{unicode-bidi:isolate}
+.main{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--fill);color:#fff;font-weight:600;text-align:center;padding:12px 16px}
+.main[disabled]{opacity:.5}
+input{font:inherit;width:100%;min-height:52px;padding:0 14px;margin-bottom:12px;border-radius:14px;border:1px solid var(--soft);background:var(--card);color:var(--text)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:500}
+.sum{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.sum div{max-width:528px;margin:0 auto}
+.line{display:flex;justify-content:space-between;gap:12px}
+.big{font-size:22px;font-weight:700}
+.huge{font-size:38px;font-weight:700;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+.good{color:var(--ok)}.bad{color:var(--warn)}
+.pad{padding:16px}
+canvas{display:block;margin:0 auto;width:min(280px,100%);height:auto;border-radius:8px;image-rendering:pixelated}
+footer{margin-top:28px;text-align:center}
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.m0{margin:0}.m1{margin-top:12px}.m2{margin-top:16px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:22px;min-height:44px;padding:0 16px;font-weight:600}
+</style>
+</head>
+<body>
+<main id="app"><p class="top">Splitin</p><noscript><p>Nyalakan JavaScript di browsermu buat buka tagihan ini.</p><p>Turn on JavaScript in your browser to open this bill.</p></noscript></main>
+<div id="say" role="status" aria-live="polite" class="heard"></div>
+<script>
+"use strict";
+/* calc: the same sums as ExtrasSplit.swift, step by step (even the order of additions), so the preview equals the app.
+Checked against the app's own code by backend/tests/link_page.mjs. Change both or neither. */
+function roundedToTarget(exact, target, eligible, digits) {
+const scale = Math.pow(10, Math.max(0, Math.min(digits, 4)));
+if (!(Math.abs(target * scale) < 1e15)) return exact;
+const goalExact = target * scale, goal = Math.round(goalExact);
+if (Math.abs(goalExact - goal) >= 0.0001) return exact;
+const scaled = exact.map((x) => x * scale);
+const floors = scaled.map((x) => Math.floor(x + 1e-7));
+let leftover = Math.trunc(goal - floors.reduce((a, b) => a + b, 0));
+const order = scaled.map((_, i) => i).filter((i) => eligible[i]).sort((a, b) => (scaled[b] - floors[b]) - (scaled[a] - floors[a]));
+if (order.length) {
+let k = 0;
+while (leftover > 0) { floors[order[k++ % order.length]] += 1; leftover--; }
+while (leftover < 0) { floors[order[k++ % order.length]] -= 1; leftover++; }
+}
+return floors.map((x) => x / scale);
+}
+function evenAmounts(total, count, digits) {
+const all = Array.from({ length: count }, () => total / count);
+return roundedToTarget(all, total, all.map(() => true), digits);
+}
+function evenShares(bases, extras) {
+const amounts = bases.slice();
+let remaining = extras, open = bases.map((_, i) => i);
+while (Math.abs(remaining) > 0.0001 && open.length) {
+const share = remaining / open.length, still = [];
+remaining = 0;
+for (const i of open) {
+const proposed = amounts[i] + share;
+if (proposed < 0) { remaining += proposed; amounts[i] = 0; } else { amounts[i] = proposed; still.push(i); }
+}
+open = still;
+}
+return amounts;
+}
+function splitAmounts(bases, extras, mode, digits) {
+const sum = bases.reduce((a, b) => a + b, 0), target = Math.max(0, sum + extras);
+if (!(sum > 0) || target === 0) return bases.map(() => 0);
+const exact = mode === "even" ? evenShares(bases, extras) : bases.map((b) => b + extras * b / sum);
+return roundedToTarget(exact, target, bases.map((b) => b > 0), digits);
+}
+/* What each person owes now, in the smallest unit. `picks` is one list of item numbers per person, in the bill's order.
+While dishes are still unclaimed, their part of tax and service is set aside instead of landing on whoever picked first. */
+function preview(bill, picks) {
+const scale = Math.pow(10, bill.digits), bases = picks.map(() => 0), parts = picks.map(() => ({}));
+let left = 0;
+bill.items.forEach((item, n) => {
+const who = picks.map((_, i) => i).filter((i) => picks[i].includes(n)), price = item.amount / scale;
+if (!who.length) { left += price; return; }
+evenAmounts(price, who.length, bill.digits).forEach((part, k) => { bases[who[k]] += part; parts[who[k]][n] = Math.round(part * scale); });
+});
+const extras = bill.extras.reduce((a, x) => a + x.amount / scale, 0);
+const aside = bill.mode !== "even" && left > 0;
+const all = splitAmounts(aside ? bases.concat(left) : bases, extras, bill.mode, bill.digits);
+return picks.map((_, i) => ({ total: Math.round(all[i] * scale), items: Math.round(bases[i] * scale), parts: parts[i] }));
+}
+/* Written the way the app writes this currency (the app sends the symbol and separators along). */
+function money(minor, bill) {
+const f = bill.format, digits = String(Math.abs(minor)).padStart(bill.digits + 1, "0");
+let whole = digits.slice(0, digits.length - bill.digits), out = whole.slice(-3);
+whole = whole.slice(0, -3);
+while (whole) { out = whole.slice(-f.group2) + f.group + out; whole = whole.slice(0, -f.group2); }
+if (bill.digits) out += f.decimal + digits.slice(-bill.digits);
+const minus = minor < 0 ? "-" : "", gap = f.gap ? " " : "";
+if (f.after) return minus + out + " " + f.symbol;
+return bill.currency === "IDR" ? f.symbol + gap + minus + out : minus + f.symbol + gap + out;
+}
+/* end calc */
+(function () {
+const T = {
+en: {
+title: "Pick what you had", loading: "Opening the bill…", other: "Bahasa Indonesia", bill: "Bill",
+who: "Who are you?", whoSub: "Tap your name, then tap what you had.", taken: "Taken on another phone",
+notListed: "I'm not on the list", yourName: "Your name", join: "Continue", back: "Back",
+switchNote: "If you change name, what you picked as {name} is cleared.",
+you: "You are {name}.", notYou: "Not you?", what: "What did you have?", whatSub: "Shared something? Everyone who shared it taps it.",
+sharedYou: "Shared with {names}. Your part: {amount}", others: "Picked by {names}. Tap if you shared it.", free: "Nobody yet",
+left1: "1 dish has nobody yet", leftN: "{n} dishes have nobody yet", allTaken: "Every dish has somebody",
+about: "You pay about", items: "Your dishes", extras: "Tax, service, discount",
+saving: "Saving…", saved: "Saved. You can close this page.", offline: "No connection. Trying again…", slow: "One moment, saving again soon…", pickSome: "Tap what you had. It saves by itself.",
+changed: "Your picks were changed by the person who made the bill.",
+closed: "Picking is closed", closedSub: "The final amounts are being worked out. This page updates by itself.", closedFor: "What you picked",
+nothing: "Nothing picked", youPay: "You pay", everyone: "Everyone", noName: "The final amounts",
+pay: "How to pay", copy: "Copy", copied: "Copied", qr: "Payment QR code",
+gone: "This link is no longer available", goneSub: "It was removed, or it is more than 7 days old. Ask for a new link.",
+name_taken: "Somebody just took that name. Pick another one.", on_list: "That name is already on the list. Go back and tap it, or type another name.", name_lost: "Your name was freed. Pick your name again.", too_many_people: "This bill is full. Ask the person who sent it.",
+bad_name: "Type a name first.", slow_down: "Too many tries. Wait a minute and try again.", fail: "That did not work. Check your connection and try again.",
+foot: "Anyone with this link can see this bill. It is deleted on {date}.", report: "Report a problem", privacy: "Privacy", retry: "Try again",
+},
+id: {
+title: "Pilih pesananmu", loading: "Buka tagihan…", other: "English", bill: "Tagihan",
+who: "Kamu siapa?", whoSub: "Ketuk namamu, terus ketuk yang kamu pesan.", taken: "Udah dipakai di HP lain",
+notListed: "Namaku nggak ada", yourName: "Namamu", join: "Lanjut", back: "Kembali",
+switchNote: "Kalau ganti nama, pilihanmu sebagai {name} dihapus.",
+you: "Kamu {name}.", notYou: "Bukan kamu?", what: "Kamu pesan apa?", whatSub: "Ada yang makan bareng? Semua yang ikut makan ketuk itemnya.",
+sharedYou: "Bareng {names}. Bagianmu: {amount}", others: "Dipilih {names}. Ketuk kalau kamu ikut.", free: "Belum ada yang pilih",
+left1: "1 pesanan belum ada yang pilih", leftN: "{n} pesanan belum ada yang pilih", allTaken: "Semua pesanan udah ada yang pilih",
+about: "Kamu bayar sekitar", items: "Pesananmu", extras: "Pajak, servis, diskon",
+saving: "Menyimpan…", saved: "Tersimpan. Halaman ini boleh ditutup.", offline: "Nggak ada koneksi. Mencoba lagi…", slow: "Sebentar, nanti disimpan lagi…", pickSome: "Ketuk yang kamu pesan. Otomatis tersimpan.",
+changed: "Pilihanmu diubah sama yang bikin tagihan.",
+closed: "Pilihan udah ditutup", closedSub: "Jumlah akhirnya lagi dihitung. Halaman ini update sendiri.", closedFor: "Yang kamu pilih",
+nothing: "Nggak ada yang dipilih", youPay: "Kamu bayar", everyone: "Semua orang", noName: "Jumlah akhir",
+pay: "Cara bayar", copy: "Salin", copied: "Tersalin", qr: "Kode QR pembayaran",
+gone: "Link ini udah nggak bisa dibuka", goneSub: "Linknya dihapus, atau umurnya udah lebih dari 7 hari. Minta link baru ya.",
+name_taken: "Nama itu barusan dipakai orang lain. Pilih yang lain ya.", on_list: "Nama itu udah ada di daftar. Kembali terus ketuk namanya, atau ketik nama lain.", name_lost: "Namamu dilepas. Pilih namamu lagi ya.", too_many_people: "Tagihan ini udah penuh. Tanya yang ngirim linknya.",
+bad_name: "Ketik nama dulu ya.", slow_down: "Terlalu sering dicoba. Tunggu semenit, terus coba lagi.", fail: "Gagal. Cek koneksimu, terus coba lagi.",
+foot: "Siapa pun yang punya link ini bisa lihat tagihannya. Dihapus otomatis {date}.", report: "Laporkan masalah", privacy: "Privasi", retry: "Coba lagi",
+},
+};
+const store = {      // some in-app browsers block storage: then this page still works until it is closed
+get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* kept in memory only */ } },
+};
+/* The bill's code stands after the #: browsers never send that part, so the site that holds this page does not get it. */
+const id = location.hash.slice(1), api = document.querySelector("meta[name=server]").content + "/api/bills/" + id;
+if (window.top !== window.self) return;                // never inside somebody else's page
+addEventListener("hashchange", () => location.reload());
+let lang = T[store.get("lang")] ? store.get("lang") : /^id/i.test(navigator.language) ? "id" : "en";
+let secret = store.get("phone:" + id);
+if (!/^[A-Za-z0-9_-]{43}$/.test(secret || "")) {
+secret = btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+store.set("phone:" + id, secret);
+}
+let s = null, gone = !/^[A-Za-z0-9_-]{22}$/.test(id), failed = false;            // the bill as the server last told it
+let naming = false, typing = false, typed = "", busy = false, note = "";
+let mine = new Map();                                  // taps not yet confirmed by the server: item → picked or not
+let sending = false, status = "", timer = 0, saveTimer = 0, quiet = 0, asked = 0, shown = "";
+const t = (key, fill) => T[lang][key].replace(/\{(\w+)\}/g, (_, k) => fill[k]);
+const app = document.getElementById("app"), say = document.getElementById("say");
+/* Everything typed by people goes in as text, never as HTML. */
+function el(tag, props, ...kids) {
+const e = document.createElement(tag);
+for (const k in props) {
+if (k === "on") e.addEventListener("click", props[k]);
+else if (k === "disabled") e.disabled = props[k];
+else if (props[k] !== undefined) e.setAttribute(k, props[k]);
+}
+return put(e, kids);
+}
+function put(e, kids) { for (const kid of kids) if (kid || kid === 0) e.append(kid); return e; }
+const div = (cls, ...kids) => el("div", { class: cls }, ...kids);
+const span = (cls, ...kids) => el("span", { class: cls }, ...kids);
+const amount = (n, cls) => span("money " + (cls || ""), money(n, s.bill));
+const me = () => s && s.people.find((p) => p.id === s.me);
+const names = (list) => list.map((p) => p.name).join(", ");
+/* The server's picks with this phone's newest taps on top. */
+function myItems() {
+const set = new Set(me().items);
+mine.forEach((on, n) => { if (on) set.add(n); else set.delete(n); });
+return Array.from(set).sort((a, b) => a - b);
+}
+// ---- Talking to the server ----
+async function ask(method, path, data) {
+const stop = typeof AbortController === "function" ? new AbortController() : null;
+const limit = stop && setTimeout(() => stop.abort(), 15000);
+try {
+const r = await fetch(api + path, { method, keepalive: method === "PUT" && document.hidden, signal: stop ? stop.signal : undefined,
+headers: Object.assign({ authorization: "Bearer " + secret }, data ? { "content-type": "application/json" } : {}), body: data ? JSON.stringify(data) : undefined });
+const b = await r.json();
+return { ok: r.ok, code: b.error || "", b };
+} catch (e) { return { ok: false, code: "offline", b: {} }; } finally { clearTimeout(limit); }
+}
+/* Answers can arrive out of order: `turn` is when the question was asked, and an older one never replaces a newer one. */
+let turnShown = 0;
+function take(state, turn) {
+if (turn < turnShown) return;
+turnShown = turn;
+const old = s && JSON.stringify([s.state, s.people, s.final, s.me]);
+s = state; gone = failed = false;
+if (JSON.stringify([s.state, s.people, s.final, s.me]) !== old) quiet = 0; else quiet++;
+if (!me() || s.state !== "open") { mine.clear(); status = ""; }
+}
+async function refresh() {
+clearTimeout(timer);
+if (document.hidden && s) return;                    // asked again when the page is looked at; the first time always
+if (!sending && !busy) {
+const turn = ++asked, had = s && s.me, r = await ask("GET", "");
+if (r.ok) {
+const before = me() && !mine.size && !sending ? me() : null;
+if (!sending && !busy) take(r.b, turn);
+if (had && !s.me && s.state === "open") { note = t("name_lost"); naming = false; }
+else if (before && me() && turn === turnShown && me().rev > before.rev && s.state === "open") note = t("changed");
+} else if (r.code === "not_found") gone = true;
+else if (!s) failed = true;
+draw();
+}
+plan();
+}
+/* 5 seconds, slower and slower while nothing changes. A finished bill is only read again when the page is reopened. */
+function plan() {
+clearTimeout(timer);
+if (gone || (document.hidden && s) || (s && s.state === "final")) return;
+timer = setTimeout(refresh, quiet < 6 ? 5000 : quiet < 12 ? 10000 : quiet < 30 ? 20000 : 60000);
+}
+async function takeName(data) {
+if (busy) return;
+busy = true; note = ""; draw();
+const r = await ask("POST", "/claim", data);
+busy = false;
+if (r.ok) { mine.clear(); status = ""; naming = typing = false; typed = ""; take(r.b, ++asked); draw(); scrollTo(0, 0); plan(); return; }
+if (r.code === "not_found") gone = true;
+else if (r.code === "name_taken" && data.name) note = t("on_list");
+else note = T[lang][r.code] && r.code !== "offline" && r.code !== "closed" ? t(r.code) : t("fail");
+draw();
+refresh();
+}
+function toggle(n) {
+const on = !myItems().includes(n);
+if (me().items.includes(n) === on && !sending) mine.delete(n); else mine.set(n, on);
+note = ""; quiet = 0;
+if (mine.size) { status = "saving"; clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); } else if (!sending) status = "saved";
+draw(); plan();
+}
+/* One save at a time. Taps made while it runs stay in `mine` and go with the next one. */
+async function save() {
+clearTimeout(saveTimer);
+if (sending || !mine.size || !me() || s.state !== "open") return;
+sending = true;
+const sent = new Map(mine), r = await ask("PUT", "/picks", { items: myItems(), rev: me().rev });
+sending = false;
+let wait = 0;
+if (r.ok) {
+sent.forEach((on, n) => { if (mine.get(n) === on) mine.delete(n); });
+take(r.b, ++asked);
+if (s.state === "open") status = mine.size ? "saving" : "saved";
+} else if (r.code === "changed") {                   // the host changed them meanwhile: put our taps on top and go again
+take(r.b, ++asked); wait = 50;
+} else if (r.code === "name_lost" || r.code === "closed") {
+mine.clear(); draw(); refresh(); return;
+} else if (r.code === "not_found") gone = true;
+else if (r.code === "slow_down") { status = "slow"; wait = 15000; }
+else { status = "offline"; wait = 4000; }
+draw();
+if (mine.size && !gone) saveTimer = setTimeout(save, wait);
+}
+// ---- Drawing ----
+function draw() {
+const typingNow = document.activeElement && document.activeElement.id === "name";
+const view = JSON.stringify([lang, gone, failed, s, naming, typing, busy, note, status, Array.from(mine)]);
+if (view === shown) return;
+if (typingNow && !busy && typing && !note && s && s.state === "open" && !gone) return;      // never pull the keyboard away
+shown = view;
+const focus = document.activeElement && document.activeElement.id;
+document.documentElement.lang = lang;
+document.title = t("title");
+const parts = gone ? drawGone() : failed ? drawFailed() : !s ? [el("p", { class: "soft" }, t("loading"))]
+: s.state === "final" ? drawFinal() : s.state === "closed" ? drawClosed() : !me() || naming ? drawNames() : drawPicks();
+app.className = s && !gone && s.state === "open" && me() && !naming ? "bar" : "";
+app.textContent = "";
+put(app, [
+div("top", el("span", {}, "Splitin"), el("button", { class: "link small", id: "lang", lang: lang === "id" ? "en" : "id", on: () => { lang = lang === "id" ? "en" : "id"; note = ""; store.set("lang", lang); draw(); } }, t("other"))),
+s && !gone && el("p", { class: "soft name m0" }, s.bill.title || t("bill")),
+...parts, foot()]);
+if (focus) { const again = document.getElementById(focus); if (again) again.focus({ preventScroll: true }); }
+const heard = note || (status && status !== "saving" ? t(status) : "");
+if (say.textContent !== heard) say.textContent = heard;
+}
+const noteBox = () => note && el("p", { class: "note" }, note);
+function foot() {
+if (!s || gone) return null;
+const date = new Date(s.expires).toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "long" });
+return el("footer", { class: "small soft" }, el("p", {}, t("foot", { date })),
+el("a", { class: "link", href: "privacy.html?lang=" + lang, rel: "noreferrer" }, t("privacy")), " · ", el("a", { class: "link", href: "support.html", rel: "noreferrer" }, t("report")));
+}
+const drawGone = () => [el("h1", {}, t("gone")), el("p", { class: "soft" }, t("goneSub"))];
+const drawFailed = () => [el("p", { class: "note" }, t("fail")), el("button", { class: "main", id: "retry", on: refresh }, t("retry"))];
+function drawNames() {
+const cur = me();
+const out = [el("h1", {}, t("who")), el("p", { class: "soft" }, t("whoSub")), noteBox(), cur && el("p", { class: "note" }, t("switchNote", { name: cur.name }))];
+if (typing) {
+const input = el("input", { id: "name", maxlength: "40", autocomplete: "given-name", "aria-label": t("yourName"), placeholder: t("yourName"), enterkeyhint: "go" });
+const go = () => { typed = input.value; if (typed.trim()) takeName({ name: typed }); else { note = t("bad_name"); draw(); } };
+input.value = typed;
+input.addEventListener("input", () => { typed = input.value; });
+input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) go(); });
+out.push(input, el("button", { class: "main", id: "join", disabled: busy, on: go }, t("join")),
+el("button", { class: "link", id: "back", on: () => { typing = false; note = ""; draw(); } }, t("back")));
+return out;
+}
+out.push(div("card", ...s.people.map((p, i) => {
+const no = p.taken && p.id !== s.me;
+return el("button", { class: "row", id: "p" + i, disabled: no || busy, on: () => { if (p.id === s.me) { naming = false; draw(); } else takeName({ person: p.id }); } },
+el("span", { class: "face", "aria-hidden": "true" }, Array.from(p.name)[0].toUpperCase()),
+span("grow", span("name", p.name), no && span("small soft", t("taken"))));
+}), el("button", { class: "row", id: "new", disabled: busy, on: () => { typing = true; note = ""; draw(); const i = document.getElementById("name"); if (i) i.focus(); } },
+el("span", { class: "face", "aria-hidden": "true" }, "+"), span("grow", t("notListed")))));
+if (cur) out.push(el("button", { class: "link", id: "back", on: () => { naming = false; draw(); } }, t("back")));
+return out;
+}
+function sums(items) { return preview(s.bill, s.people.map((p) => (p.id === s.me && items ? items : p.items))); }
+function drawPicks() {
+const cur = me(), picked = myItems(), at = s.people.indexOf(cur), sum = sums(picked)[at];
+const left = s.bill.items.filter((_, n) => !picked.includes(n) && !s.people.some((p) => p !== cur && p.items.includes(n))).length;
+return [
+el("h1", {}, t("what")),
+el("p", { class: "soft" }, span("name", t("you", { name: cur.name })), " ", el("button", { class: "link", id: "switch", on: () => { naming = true; note = ""; draw(); scrollTo(0, 0); } }, t("notYou"))),
+noteBox(),
+el("p", { class: "small soft" }, t("whatSub")),
+div("card", ...s.bill.items.map((item, n) => {
+const on = picked.includes(n), others = s.people.filter((p) => p !== cur && p.items.includes(n));
+return el("button", { class: "row", id: "i" + n, role: "checkbox", "aria-checked": String(on), on: () => toggle(n) },
+el("span", { class: "tick", "aria-hidden": "true" }, on ? "✓" : ""),
+span("grow", span("name", item.name || "?"),
+others.length ? span("small soft", t(on ? "sharedYou" : "others", { names: names(others), amount: money(sum.parts[n] || 0, s.bill) })) : !on && span("small soft", t("free"))),
+amount(item.amount));
+})),
+el("p", { class: "small m1 " + (left ? "soft" : "good") }, left ? t(left === 1 ? "left1" : "leftN", { n: left }) : t("allTaken")),
+div("sum", el("div", {},
+div("line small soft", span("", t("items")), amount(sum.items)),
+s.bill.extras.length > 0 && div("line small soft", span("", t("extras")), amount(sum.total - sum.items)),
+div("line big", span("", t("about")), amount(sum.total)),
+el("div", { class: "small " + (status === "saved" ? "good" : status === "offline" || status === "slow" ? "bad" : "soft") }, t(status || (picked.length ? "saved" : "pickSome"))))),
+];
+}
+function drawClosed() {
+const cur = me();
+const out = [el("h1", {}, t("closed")), el("p", { class: "soft" }, t("closedSub"))];
+if (!cur) return out;
+const sum = sums()[s.people.indexOf(cur)];
+out.push(el("h2", {}, t("closedFor")), div("card", ...(cur.items.length ? cur.items.map((n) => div("row", span("grow name", s.bill.items[n].name || "?"), amount(sum.parts[n]))) : [div("row soft", t("nothing"))])),
+el("p", { class: "line big m2" }, span("", t("about")), amount(sum.total)));
+return out;
+}
+function drawFinal() {
+/* The app's own list: the host may have changed names or people after picking. */
+const cur = s.me && s.final.people.find((p) => p.id === s.me), pay = s.final.payment, out = [];
+if (cur) out.push(el("p", { class: "soft m0 m2" }, t("youPay")), el("h1", { class: "huge" }, amount(cur.amount)));
+else out.push(el("h1", {}, t("noName")));
+if (pay && (pay.accounts.length || pay.qr)) {
+out.push(el("h2", {}, t("pay")));
+if (pay.accounts.length) out.push(div("card", ...pay.accounts.map((a, i) => div("row", span("grow", span("small soft name", a.bank), el("strong", { class: "name", id: "n" + i }, a.number), span("small soft name", a.name)),
+el("button", { class: "pill", id: "c" + i, "aria-label": t("copy") + " " + a.bank, on: (e) => copy(a.number, i, e.currentTarget) }, t("copy"))))));
+if (pay.qr) out.push(div("card pad m1", drawQR(pay.qr)));
+}
+out.push(el("h2", {}, t("everyone")), div("card", ...s.final.people.map((p) => div("row", span("grow name", p.name), amount(p.amount)))));
+return out;
+}
+async function copy(text, i, button) {
+try { await navigator.clipboard.writeText(text); button.textContent = t("copied"); say.textContent = t("copied"); setTimeout(() => { button.textContent = t("copy"); }, 2000); }
+catch (e) { getSelection().selectAllChildren(document.getElementById("n" + i)); }      // old browser: leave it selected
+}
+/* The app sends the finished squares (1 bit each), so the page needs no code to make QR codes. */
+function drawQR(qr) {
+const px = 8, edge = 4, c = el("canvas", { role: "img", "aria-label": t("qr") }), bits = atob(qr.bits);
+c.width = c.height = (qr.size + 2 * edge) * px;
+const g = c.getContext("2d");
+g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+for (let k = 0; k < qr.size * qr.size; k++) if ((bits.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1) g.fillRect((edge + k % qr.size) * px, (edge + Math.floor(k / qr.size)) * px, px, px);
+return c;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); else { quiet = 0; refresh(); } });
+addEventListener("pagehide", leave);
+addEventListener("online", () => { quiet = 0; if (mine.size) save(); else refresh(); });
+/* Closed right after a tap: send it anyway. If a save is still running this may lose, and then the next visit shows it unpicked. */
+function leave() { if (mine.size && !sending && me() && s.state === "open") save(); }
+draw();
+if (!gone) refresh();
+})();
+</script>
+</body>
+</html>
